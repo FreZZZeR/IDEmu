@@ -4,6 +4,46 @@ Emulador baseado em QEMU (placa OMAP5 personalizada) que roda o software **origi
 (QNX 6.5 + HmiMain3D) a partir dos pacotes SWFL do PSDZData, com interface gráfica própria, rotor iDrive,
 barramento CAN virtual, GPS simulado e acesso SSH ao console da head unit virtual.
 
+## Download
+
+<p>
+  <a href="https://github.com/herrbimmer/IDEmu/releases/latest/download/IDEmu-macos-arm64.zip"><img alt="Baixar para macOS (Apple Silicon)" src="https://img.shields.io/badge/Baixar-macOS%20(Apple%20Silicon)-000000?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/herrbimmer/IDEmu/releases/latest/download/IDEmu-windows-x64.zip"><img alt="Baixar para Windows (x64)" src="https://img.shields.io/badge/Baixar-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a>
+</p>
+
+Todas as versões em [Releases](https://github.com/herrbimmer/IDEmu/releases). Os pacotes trazem só o programa e os binários do QEMU/renderizadores. **Nenhum firmware, imagem ou dado da BMW vai junto**: use os seus próprios pacotes (veja [NOTICE](NOTICE)).
+
+* **Windows:** extraia e dê dois cliques em `IDEmu.bat` (o Python já vem junto; precisa de driver de vídeo com OpenGL, veja [docs/WINDOWS.md](docs/WINDOWS.md)).
+* **macOS (Apple Silicon):** extraia e, uma vez: `brew install glib pixman gnutls libpng libslirp zstd` e `xattr -dr com.apple.quarantine .`; depois `./IDEmu.command` (ou `python3 -m idemu gui`).
+
+### Requisitos mínimos de sistema (sugestão)
+
+São sugestões baseadas em como o emulador é construído e nos testes em Windows de [docs/WINDOWS.md](docs/WINDOWS.md), não um benchmark formal.
+
+| | macOS | Windows |
+|---|---|---|
+| **Sistema** | macOS 14 ou mais novo | Windows 10 (1803+) ou 11, 64 bits |
+| **CPU** | Apple Silicon: M1 no mínimo, M2 Pro / M3 ou mais novo recomendado (Macs Intel não são suportados pelo pacote pronto) | x86 de 64 bits, 4+ núcleos: mínimo Intel Core i5-8400 ou AMD Ryzen 5 2600; recomendado Core i7-12700 / Ryzen 7 5800X ou melhor (as VMs rodam em emulação por software, o desempenho de um núcleo pesa) |
+| **RAM** | 8 GB para iDrive 5/6 e CIC; 16 GB para iDrive 7 e 8 | 8 GB para iDrive 5/6 e CIC; 16 GB mais um arquivo de paginação grande para o iDrive 7; **32 GB recomendados para o iDrive 8** (ele compromete 12 GiB) |
+| **Disco livre** | 20 GB (imagens e ambientes são gerados a partir do seu firmware) | 20 GB, em SSD; exclua a pasta do IDEmu do Defender para o iDrive 7 |
+| **GPU** | A GPU integrada da Apple (Metal) basta; nada a instalar | Mínimo NVIDIA GTX 1050 Ti ou AMD RX 570 (driver com OpenGL 4.1 core para o iDrive 7); recomendado GTX 1660 / RX 6600 ou mais nova. Intel UHD 630 integrada serve só para iDrive 5/6 e CIC. O iDrive 8 também precisa do Edge ou Chrome (ANGLE). VMs e Área de Trabalho Remota não têm OpenGL |
+| **Outros** | Python 3 e as bibliotecas do Homebrew listadas acima | Nada: o Python já vem no zip |
+| **Velocidade** | O iDrive 8 roda quase nativo (HVF) | O iDrive 8 roda em TCG: boot de minutos e interface lenta; o iDrive 5/6 sobe em ~25-45 s |
+
+Você sempre precisa dos seus próprios pacotes de firmware da BMW (PSdZData); nenhum vem incluído.
+
+## Capturas de tela
+
+![Interface web do IDEmu: tela do carro, controle iDrive e sinais do CAN virtual](docs/screenshots/ui-main.png)
+
+| iDrive 5/6 (NBT Evo) | iDrive 7 | iDrive 8 |
+|---|---|---|
+| ![Início do iDrive 5/6](docs/screenshots/idrive5.png) | ![Início do iDrive 7](docs/screenshots/idrive7.png) | ![Início do iDrive 8](docs/screenshots/idrive8.png) |
+
+| CIC | Menu do telefone |
+|---|---|
+| ![Menu principal do CIC](docs/screenshots/cic.png) | ![Menu Comunicação](docs/screenshots/phone.png) |
+
 ## Uso rápido
 
 ```bash
@@ -20,6 +60,8 @@ ou escolha um por um: não precisa ter a PSdZData inteira) → idioma/país/VIN/
 **Compilar** (≈ 20 s) → **Iniciar**. O primeiro boot leva ≈ 35–45 s e salva o estado do sistema; os seguintes levam ≈ 1 s.
 
 Linha de comando equivalente: `python3 -m idemu list | build <id> | run <id> | gui`.
+
+**Windows (nativo, todas as gerações; o iDrive 8 é lento em PC x86 por rodar em TCG):** compile uma vez com `windows\Build.ps1 -InstallMsys2` (MSYS2) e depois dê dois cliques em `IDEmu.bat`; `windows\Package.ps1` gera um `.zip` pronto. O launcher via WSL2 (`IDEmu-wsl.bat`) continua como alternativa. Passo a passo em [`docs/WINDOWS.md`](docs/WINDOWS.md) (testado no Windows 10: iDrive 5/6, 7 e CIC chegam ao HMI real; o iDrive 8 compila e as peças sobem, mas o boot completo não foi validado: o guest pede 12 GiB de memória comprometida). **Linux:** `linux/build-linux.sh` uma vez e depois `linux/IDEmu.sh` (`linux/package-linux.sh` gera o `.tar.gz`).
 
 ## O que é "não modificado"
 

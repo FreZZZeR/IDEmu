@@ -1,3 +1,5 @@
+import os as _os, unittest as _ut
+if _os.name == 'nt': raise _ut.SkipTest('usa sockets unix (macOS/Linux)')
 """Testes do V850 virtual: enlace UART <-> modelo, com um 'guest falso' que fala o protocolo do ioipc-idemu.so."""
 import os
 import socket
@@ -61,6 +63,7 @@ class V850Tests(unittest.TestCase):
         self.link = v850.V850Link(self.path, os.path.join(self.dir, 'v850.log'))
         self.link.start()
         self.guest.accept()
+        self.assertTrue(self.wait(lambda: self.link.stats['connected']))
 
     def tearDown(self):
         self.link.stop()

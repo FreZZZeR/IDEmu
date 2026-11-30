@@ -34,6 +34,7 @@ void *hk_tramp(u32 a,void *fn){ if(!a||!fn){ br_logx("hook: invalid trampoline t
   t[0]=tramp_ins(a,0,t); t[1]=tramp_ins(a,1,t); t[2]=0xe51ff004; t[3]=a+8;
   if(hk_patch((void*)a,fn)){ munmap(t,4096); return 0; } return t; }
 
+enum { PROFILE_LEGACY=0, PROFILE_MINIMAL=1, PROFILE_FULL=2 };
 static u32 profile_abi;
 static u32 home_power_flag=HOME_POWER_FLAG,home_aux_flag=HOME_AUX_FLAG,main_home_offset=MAIN_HOME_OFFSET;
 static u32 profile_words[9][4];
@@ -142,11 +143,11 @@ static int addr_load(void){ int fd=open("/fs/shim/addr.tab",0);
   if(count==NF){
     for(u32 i=0;i<NF;i++) if(!pending[i]||(pending[i]&3)) goto invalid;
   } else {
-    if(pending[NF]!=1) goto invalid;
+    if(pending[NF]!=PROFILE_MINIMAL&&pending[NF]!=PROFILE_FULL) goto invalid;
     for(u32 i=NF+1;i<NF+4;i++) if(!pending[i]||pending[i]>=0x10000) goto invalid;
     if(pending[NF+1]==pending[NF+2]||(pending[NF+3]&3)) goto invalid;
     for(u32 i=0;i<NF;i++){
-      if(ad_runtime_required(i)){ if(!pending[i]||(pending[i]&3)) goto invalid; }
+      if(pending[NF]==PROFILE_FULL||ad_runtime_required(i)){ if(!pending[i]||(pending[i]&3)) goto invalid; }
       else if(pending[i]) goto invalid;
     }
     for(u32 i=NF+4;i<NT;i++) if(!pending[i]) goto invalid;
@@ -221,7 +222,7 @@ void input_pump(void){ u32 *p,*rep; u32 n;
   LOCK(); p=br_begin(OP_GETINPUT,0); n=br_sync(&rep); static u32 ev[64*4]; if(n>sizeof ev) n=sizeof ev; memcpy(ev,rep,n); UNLOCK();
   int wake=0;
   for(u32 i=0;i<n/16;i++){ u32 *e=ev+i*4;
-    if(e[0]==40){ if(HMI_FEATURE_TOUCH&&!profile_abi) touch_send(e[1],e[2]&0xffff,e[2]>>16,e[3]==0xffff?0:e[3]); continue; }   /* toque: direto da thread de entrada (a entrega é assíncrona) e sem o evento de controlador que "acordaria" o laço: ele faria o HMI achar que o iDrive tomou a entrada */
+    if(e[0]==40){ if(HMI_FEATURE_TOUCH&&profile_abi!=PROFILE_MINIMAL) touch_send(e[1],e[2]&0xffff,e[2]>>16,e[3]==0xffff?0:e[3]); continue; }   /* toque: direto da thread de entrada (a entrega é assíncrona) e sem o evento de controlador que "acordaria" o laço: ele faria o HMI achar que o iDrive tomou a entrada */
     if(e[0]==2){ push_ctrl(e[1],0,(int)e[2]); continue; }   /* rotary: key=13 right / 14 left, val=detents */
     if(HMI_FEATURE_MAP&&e[0]==30){ void *rd=*(void**)HMI_ADDR(map_redirection_obj,A_MAP_REDIRECTION); if(rd&&map_notify) map_notify(rd,e[1]); continue; }   /* imagem nova do mapa: o que o sinal do LayerManager faria (CHmiSurfaceRedirection::notifyUpdate) */
     if(ring_w-ring_r<RINGN){ memcpy(ring[ring_w%RINGN],e,16); __atomic_add_fetch(&ring_w,1,__ATOMIC_RELEASE); wake=1; }
@@ -242,7 +243,7 @@ static void *hk_tdc_b(void *t,u32 a,u32 b){ void *r=tdc_c2(t,a,b); if(!tdc_clien
 static void touch_enable(void){ u32 *l=*(u32**)((u8*)tdc_client+0x1fc); if(!l||!l[2]) return; int key=1; u8 *p=((u8*(*)(void*,int*))HMI_ADDR(map_int_bool_find,0x2a01514))((u8*)l[2]+0x28,&key);
   if(!*p){ *p=1; br_logx("touch: origem 1 habilitada",(u32)p,0,0); } }
 static void touch_send(u32 state,u32 x,u32 y,u32 hms){
-  if(!HMI_FEATURE_TOUCH||profile_abi) return;
+  if(!HMI_FEATURE_TOUCH||profile_abi==PROFILE_MINIMAL) return;
   if(!tdc_client){ static int n; if(n++<5) br_logx("touch: sem cliente",state,x,y); return; }
   touch_enable();
   /* sem o monitor de verdade, o serviço de display acha que a tela está apagada e usa o primeiro toque só para acordá-la: marca como ligada */
@@ -264,12 +265,12 @@ static void input_main(u8 *pu){
   static int busy; if(busy) return; busy=1; wake_pending=0;
   while(ring_r!=__atomic_load_n(&ring_w,__ATOMIC_ACQUIRE)){ u32 ee[4]; memcpy(ee,ring[ring_r%RINGN],16); __atomic_add_fetch(&ring_r,1,__ATOMIC_RELEASE); u32 *e=ee;
     if(e[0]==1&&e[3]==1){ push_ctrl(e[1],e[2]!=0,1); }
-    else if(e[0]==40){ if(HMI_FEATURE_TOUCH&&!profile_abi) touch_send(e[1],e[2]&0xffff,e[2]>>16,e[3]==0xffff?0:e[3]); }
-    else if(HMI_FEATURE_DEBUG&&!profile_abi&&e[0]==9){ void*h=hook_home(); br_logx("home app",(u32)h,h?*((u8*)h+0x338):0,0); if(h) ((void(*)(void*,int))HMI_ADDR(home_app_handler,0x2f7114))(h,e[1]); }
-    else if(HMI_FEATURE_DEBUG&&!profile_abi&&e[0]==7){ u8 *o=((u8*(*)(void))HMI_ADDR(dbg_obj_get,0x228384))(); u8 *x=o?*(u8**)(o+8):0; u8 *h=x?((u8*(*)(void*))HMI_ADDR(dbg_handler_get,0x60af10))(x):0; br_logx("dbg obj",(u32)o,(u32)x,(u32)h); if(h){ u32 vt=*(u32*)h; br_logx("dbg handler vt",vt,*(u32*)(vt+0xc),*(u32*)(vt+8)); } }
-    else if(HMI_FEATURE_DEBUG&&!profile_abi&&e[0]==6){ br_logx("force display",(u32)disp_svc,disp_svc?disp_svc[0x3c]:0,disp_svc?disp_svc[0x3d]:0); if(disp_svc){ disp_svc[0x3c]=1; disp_svc[0x3d]=1; ((void(*)(void*,int))HMI_ADDR(eds_display_enable,0x2df744))(disp_svc,1); } }
-    else if(HMI_FEATURE_DEBUG&&!profile_abi&&e[0]==5){ u8*h=(u8*)hook_home(); if(h){ br_logx("home flags",h[0x338]|h[0x339]<<8|h[0x33a]<<16|h[0x33b]<<24,h[0x33c],e[1]); h[home_power_flag]=e[1]; h[home_aux_flag]=e[2]; } }
-    else if(HMI_FEATURE_DEBUG&&!profile_abi&&e[0]==8){ void*h=hook_home(); int N=-1; for(int o=-0x2000;o<0x2000&&h;o+=4){ if(*(void**)(pu+o+main_home_offset)==h){ N=o; break; } } br_logx("powermode this-offset",N,(u32)h,e[1]); if(N!=-1&&power_set) power_set(pu+N,e[1]); }
+    else if(e[0]==40){ if(HMI_FEATURE_TOUCH&&profile_abi!=PROFILE_MINIMAL) touch_send(e[1],e[2]&0xffff,e[2]>>16,e[3]==0xffff?0:e[3]); }
+    else if(HMI_FEATURE_DEBUG&&profile_abi!=PROFILE_MINIMAL&&e[0]==9){ void*h=hook_home(); br_logx("home app",(u32)h,h?*((u8*)h+0x338):0,0); if(h) ((void(*)(void*,int))HMI_ADDR(home_app_handler,0x2f7114))(h,e[1]); }
+    else if(HMI_FEATURE_DEBUG&&profile_abi!=PROFILE_MINIMAL&&e[0]==7){ u8 *o=((u8*(*)(void))HMI_ADDR(dbg_obj_get,0x228384))(); u8 *x=o?*(u8**)(o+8):0; u8 *h=x?((u8*(*)(void*))HMI_ADDR(dbg_handler_get,0x60af10))(x):0; br_logx("dbg obj",(u32)o,(u32)x,(u32)h); if(h){ u32 vt=*(u32*)h; br_logx("dbg handler vt",vt,*(u32*)(vt+0xc),*(u32*)(vt+8)); } }
+    else if(HMI_FEATURE_DEBUG&&profile_abi!=PROFILE_MINIMAL&&e[0]==6){ br_logx("force display",(u32)disp_svc,disp_svc?disp_svc[0x3c]:0,disp_svc?disp_svc[0x3d]:0); if(disp_svc){ disp_svc[0x3c]=1; disp_svc[0x3d]=1; ((void(*)(void*,int))HMI_ADDR(eds_display_enable,0x2df744))(disp_svc,1); } }
+    else if(HMI_FEATURE_DEBUG&&profile_abi!=PROFILE_MINIMAL&&e[0]==5){ u8*h=(u8*)hook_home(); if(h){ br_logx("home flags",h[0x338]|h[0x339]<<8|h[0x33a]<<16|h[0x33b]<<24,h[0x33c],e[1]); h[home_power_flag]=e[1]; h[home_aux_flag]=e[2]; } }
+    else if(HMI_FEATURE_DEBUG&&profile_abi!=PROFILE_MINIMAL&&e[0]==8){ void*h=hook_home(); int N=-1; for(int o=-0x2000;o<0x2000&&h;o+=4){ if(*(void**)(pu+o+main_home_offset)==h){ N=o; break; } } br_logx("powermode this-offset",N,(u32)h,e[1]); if(N!=-1&&power_set) power_set(pu+N,e[1]); }
     else if(e[0]==1){ /* button: key event + controller event, as CHmiCCSController::onCCSPushButton does */
       if(ccs_button) ccs_button(e[1],e[2]!=0,0,0); push_ctrl(e[1],e[2]!=0,1); }
   }
@@ -341,7 +342,7 @@ void install_hooks(void){ static int done; if(__atomic_exchange_n(&done,1,__ATOM
   profile_sig unmap={HMI_ADDR(map_surface_unmap,A_UNMAP),W0_UNMAP,W1_UNMAP,W2_UNMAP,W3_UNMAP,"unmap"};
   profile_sig mn={HMI_ADDR(map_notify_update,A_MAP_NOTIFY),W0_MAP_NOTIFY,W1_MAP_NOTIFY,W2_MAP_NOTIFY,W3_MAP_NOTIFY,"map_notify"};
 
-  if(profile_abi==1){
+  if(profile_abi!=PROFILE_LEGACY){
   /* Refuse the whole profile before any code patch when one required site or
      companion export is missing. The host also checks all three exact hashes. */
   profile_sig *required[]={&stc,&pmd,&pm,&pwr,&cev,&cbtn,&maps,&unmap,&mn};
@@ -387,7 +388,7 @@ void install_hooks(void){ static int done; if(__atomic_exchange_n(&done,1,__ATOM
   { void *a=hk_sym("libhmicom.so","_ZN12CHmiProcUnit15updateAliveTimeEv"); if(a) alive_tramp=(void(*)(void*))hk_tramp((u32)a,hk_alive); }
   { void *a=hk_sym("libhmicom.so","_ZN12CHmiProcUnitC2ER18CHmiMainDispatcherh"); if(a) pu_c2_tramp=(void*(*)(void*,void*,u32))hk_tramp((u32)a,hk_pu_c2); }
 
-  if(HMI_FEATURE_TOUCH&&!profile_abi){
+  if(HMI_FEATURE_TOUCH&&profile_abi!=PROFILE_MINIMAL){
   eds_tramp=(u32(*)(void*,u32,u32,u32))hk_tramp(HMI_ADDR(eds_display_enable,0x2df744),hk_eds); eds2_tramp=(u32(*)(void*,u32,u32,u32))hk_tramp(HMI_ADDR(eds2_display_enable,0x2dfe98),hk_eds2);
   tdc_c1=(void*(*)(void*,u32,u32))hk_tdc_tramp(HMI_ADDR(touch_client_ctor1,0x2a24660),hk_tdc_a); tdc_c2=(void*(*)(void*,u32,u32))hk_tdc_tramp(HMI_ADDR(touch_client_ctor2,0x2a24e48),hk_tdc_b);
   }
@@ -395,10 +396,10 @@ void install_hooks(void){ static int done; if(__atomic_exchange_n(&done,1,__ATOM
   map_notify=(void(*)(void*,u32))sig_addr(&mn);
   sig_patch(&maps,hk_mapsurf); sig_patch(&unmap,hk_unmapsurf);
   }
-  if(HMI_FEATURE_LUA&&!profile_abi){
+  if(HMI_FEATURE_LUA&&profile_abi!=PROFILE_MINIMAL){
   lua_err_tramp=(void(*)(u8*))hk_tramp(HMI_ADDR(lua_error,0x2a4e9b8),hk_luaerr);
   }
-  if(HMI_FEATURE_TPM&&!profile_abi){
+  if(HMI_FEATURE_TPM&&profile_abi!=PROFILE_MINIMAL){
   tpm_tramp=(void(*)(u8*))hk_tramp(HMI_ADDR(tpm_update_status,0xd98b44),hk_tpm);
   hk_patch((void*)HMI_ADDR(tpm_timer_cb,0xd99218),hk_tpm_timer);
   }

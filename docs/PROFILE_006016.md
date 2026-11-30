@@ -1,5 +1,9 @@
 # Exact 006_016_002 JSON registry profile
 
+The [2026-11-30 compatibility matrix](verification/COMPATIBILITY_MATRIX_2026-11-30.md)
+contains the latest integrated five-firmware application and lifecycle checks.
+The earlier bring-up measurements below are retained as dated validation records.
+
 The common/default shim selects `NBTevo_N18032I`,
 `ID5_1803-510-1749I Build 66` from
 [`nbtevo-006_016_002.json`](../idemu/data/firmwares/nbtevo-006_016_002.json).

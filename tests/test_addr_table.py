@@ -37,6 +37,9 @@ void br_logx(const char *s,unsigned a,unsigned b,unsigned c){ overrides=a; }
 #ifndef HMI_PROFILE_FIXED
 static const char extended[] = @V2_TABLE@;
 static const unsigned expected_words[9][4] = @WORDS@;
+static const char full[] = @FULL_TABLE@;
+static const unsigned full_words[9][4] = @FULL_WORDS@;
+static const unsigned (*active_words)[4] = expected_words;
 static void rejected(const char *text){
   unsigned addresses[29],words[9][4];
   unsigned abi=profile_abi,power=home_power_flag,aux=home_aux_flag,home=main_home_offset;
@@ -66,19 +69,27 @@ static void test_set_power(void *unit,unsigned mode){
 /* The production installer below only substitutes the firmware-reading and
    patching boundaries. Its validation/order stays intact on a 64-bit host. */
 static int bad_signature=-1,bad_export=-1;
-static unsigned signature_checks,symbol_checks,patch_calls;
+static unsigned signature_checks,symbol_checks,patch_calls,full_touch,full_lua,full_tpm,full_timer;
 static int pre_sig_ok(const profile_sig *s){
   unsigned n=signature_checks++;assert(n<9);
-  unsigned words[4];memcpy(words,expected_words[n],sizeof words);
+  unsigned words[4];memcpy(words,active_words[n],sizeof words);
   if((int)n==bad_signature)words[3]^=1;
   return sig_words_ok(s,words);
 }
 static void *pre_hk_sym(const char *lib,const char *symbol){
   unsigned n=symbol_checks++;return (int)n==bad_export?NULL:(void*)0x1000;
 }
-static int pre_hk_patch(void *target,void *fn){patch_calls++;return 0;}
+static int pre_hk_patch(void *target,void *fn){
+  patch_calls++;if(AD.tpm_timer_cb && target==(void*)(unsigned long)AD.tpm_timer_cb)full_timer++;return 0;
+}
 static int pre_hk(const char *lib,const char *symbol,void *fn){patch_calls++;return 0;}
-static void *pre_hk_tramp(u32 addr,void *fn){patch_calls++;return (void*)0x2000;}
+static void *pre_hk_tramp(u32 addr,void *fn){
+  patch_calls++;
+  if(AD.touch_client_ctor1 && (addr==AD.touch_client_ctor1 || addr==AD.touch_client_ctor2))full_touch++;
+  if(AD.lua_error && addr==AD.lua_error)full_lua++;
+  if(AD.tpm_update_status && addr==AD.tpm_update_status)full_tpm++;
+  return (void*)0x2000;
+}
 static void *pre_sig_addr(const profile_sig *s){return (void*)(unsigned long)s->addr;}
 static int pre_sig_patch(const profile_sig *s,void *fn){return pre_hk_patch(pre_sig_addr(s),fn);}
 static void *pre_sig_tramp(const profile_sig *s,void *fn){return pre_hk_tramp(s->addr,fn);}
@@ -113,16 +124,35 @@ int main(int argc,char **argv){
 #undef CHECK_SITE
 #else
   if(argc==2){
+    const char *scenario=argv[1];int is_full=!strncmp(scenario,"full-",5);
+    if(is_full)scenario+=5;
+    payload=is_full?full:extended;active_words=is_full?full_words:expected_words;
+    if(!strcmp(scenario,"power")){
+      assert(is_full && addr_load()==0 && profile_abi==2);
+      assert(main_home_offset==0x990);
+      get_proc=test_get_proc;power_set=test_set_power;app_pu=test_app;home_app=test_home;
+      test_home[0x582]=0x99;test_home[0x33a]=0x66;test_home[0x33b]=0x55;
+      current_unit=test_other;for(unsigned i=0;i<2000;i++)auto_power_on();assert(!power_calls);
+      current_unit=test_app;for(unsigned i=0;i<AUTO_POWER_TICKS;i++)auto_power_on();assert(!power_calls);
+      auto_power_on();assert(power_calls==1);
+      assert(test_home[0x583]==1 && test_home[0x582]==0);
+      assert(test_home[0x33a]==0x66 && test_home[0x33b]==0x55);
+      return 0;
+    }
     unsigned n;
-    if(sscanf(argv[1],"sig%u",&n)==1){assert(n<9);bad_signature=n;}
-    else if(sscanf(argv[1],"export%u",&n)==1){assert(n<10);bad_export=n;}
-    else assert(!strcmp(argv[1],"good"));
-    payload=extended;test_install_hooks();
+    if(sscanf(scenario,"sig%u",&n)==1){assert(n<9);bad_signature=n;}
+    else if(sscanf(scenario,"export%u",&n)==1){assert(n<10);bad_export=n;}
+    else assert(!strcmp(scenario,"good"));
+    test_install_hooks();
     if(bad_signature>=0){
       assert(!patch_calls && signature_checks==(unsigned)bad_signature+1 && !symbol_checks);
     }else if(bad_export>=0){
       assert(!patch_calls && signature_checks==9 && symbol_checks==(unsigned)bad_export+1);
-    }else assert(patch_calls>0 && signature_checks==9 && symbol_checks>=10);
+    }else{
+      assert(patch_calls>0 && signature_checks==9 && symbol_checks>=10);
+      assert(full_touch==(is_full?2:0) && full_lua==(is_full?1:0));
+      assert(full_tpm==(is_full?1:0) && full_timer==(is_full?1:0));
+    }
     return 0;
   }
   unsigned defaults[29];
@@ -135,6 +165,28 @@ int main(int argc,char **argv){
   assert(overrides==29);
   assert(profile_abi==0);
   for(unsigned i=0;i<29;i++)assert(((unsigned*)&AD)[i]==0x1000+i*4);
+  const char *keys[]={"profile_abi","home_power_flag","home_aux_flag","main_home_offset"};
+  /* ABI2 changes layout without disabling the full 29-address profile. */
+  payload=full;assert(addr_load()==0 && profile_abi==2);
+  assert(home_power_flag==0x583 && home_aux_flag==0x582 && main_home_offset==0x990);
+  assert(!memcmp(profile_words,full_words,sizeof full_words));
+  for(unsigned i=0;i<29;i++){
+    assert(((unsigned*)&AD)[i] && !(((unsigned*)&AD)[i]&3));
+    changed_line(bad,full,AD_NAME[i],NULL);rejected(bad);
+    changed_line(bad,full,AD_NAME[i],"0x0");rejected(bad);
+  }
+  for(unsigned hook=0;hook<9;hook++)for(unsigned i=0;i<4;i++){
+    char key[128];sprintf(key,"sig_%s_%u",PROFILE_SIG_NAME[hook],i);
+    changed_line(bad,full,key,NULL);rejected(bad);
+    changed_line(bad,full,key,"0x0");rejected(bad);
+  }
+  for(unsigned i=0;i<4;i++){changed_line(bad,full,keys[i],NULL);rejected(bad);}
+  changed_line(bad,full,"profile_abi","0x1");rejected(bad);
+  changed_line(bad,full,"profile_abi","0x3");rejected(bad);
+  changed_line(bad,full,"home_aux_flag","0x583");rejected(bad);
+  changed_line(bad,full,"home_power_flag","0x10000");rejected(bad);
+  changed_line(bad,full,"main_home_offset","0x991");rejected(bad);
+  payload=table;assert(addr_load()==0 && profile_abi==0);
   assert(HMI_ADDR(setup_screen_registered,A_STC)==0x101c);
   rejected("setup_screen_registered 0x1000\n");
   strcpy(bad,table); bad[strlen(bad)-1]=0; rejected(bad);
@@ -158,7 +210,6 @@ int main(int argc,char **argv){
     for(unsigned i=0;i<4;i++){words[i]^=1;assert(!sig_words_ok(&s,words));words[i]^=1;}
     s.addr=0;assert(!sig_ok(&s));
   }
-  const char *keys[]={"profile_abi","home_power_flag","home_aux_flag","main_home_offset"};
   for(unsigned i=0;i<4;i++){changed_line(bad,extended,keys[i],NULL);rejected(bad);}
   for(unsigned hook=0;hook<9;hook++)for(unsigned i=0;i<4;i++){
     char key[128];sprintf(key,"sig_%s_%u",PROFILE_SIG_NAME[hook],i);
@@ -228,6 +279,10 @@ class AddressTableTest(unittest.TestCase):
             words = "{" + ",".join("{" + ",".join(profile["runtime"]["signatures"][name]) + "}"
                                      for name in builder.MINIMAL_SIGNATURE_NAMES) + "}"
             table = builder.firmware_address_table(profile).decode()
+            full_profile = json.loads((Path(builder.HERE) / "data/firmwares/nbtevo-007_001_016.json").read_text())
+            full_table = builder.firmware_address_table(full_profile).decode()
+            full_words = "{" + ",".join("{" + ",".join(full_profile["runtime"]["signatures"][name]) + "}"
+                                          for name in builder.MINIMAL_SIGNATURE_NAMES) + "}"
             hook_source = (source_dir / "hook.c").read_text()
             installer = hook_source[hook_source.index("void install_hooks(void)"):]
             installer = installer.replace("void install_hooks(void)", "static void test_install_hooks(void)", 1)
@@ -235,6 +290,7 @@ class AddressTableTest(unittest.TestCase):
                 installer = re.sub(r"\b" + name + r"\(", "pre_" + name + "(", installer)
             installer = re.sub(r"\bhk_tdc_tramp\(", "pre_hk_tramp(", installer)
             source.write_text(HARNESS.replace("@V2_TABLE@", json.dumps(table)).replace("@WORDS@", words)
+                              .replace("@FULL_TABLE@", json.dumps(full_table)).replace("@FULL_WORDS@", full_words)
                               .replace("@INSTALL@", installer))
             for profile in ("default", "1803"):
                 with self.subTest(profile=profile):
@@ -247,7 +303,8 @@ class AddressTableTest(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     subprocess.run([str(executable)], check=True)
                     if profile == "default":
-                        for case in ["good"] + ["sig%d" % i for i in range(9)] + ["export%d" % i for i in range(10)]:
+                        cases = ["good"] + ["sig%d" % i for i in range(9)] + ["export%d" % i for i in range(10)]
+                        for case in cases + ["full-" + case for case in cases] + ["full-power"]:
                             with self.subTest(preflight=case):
                                 subprocess.run([str(executable), case], check=True)
 

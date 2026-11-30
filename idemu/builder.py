@@ -146,6 +146,7 @@ MINIMAL_HMI_ADDR_NAMES = (
     'map_surface_unmap', 'map_notify_update', 'map_redirection_obj',
 )
 MINIMAL_SIGNATURE_NAMES = MINIMAL_HMI_ADDR_NAMES[:-1]
+RUNTIME_ABIS = {'id5_1803': 1, 'id5_full': 2}
 
 
 def firmware_address_table(profile):
@@ -154,7 +155,7 @@ def firmware_address_table(profile):
                for key in HMI_ADDR_NAMES}
     runtime = profile.get('runtime')
     if runtime:
-        entries['profile_abi'] = '0x1'
+        entries['profile_abi'] = '0x%x' % RUNTIME_ABIS[runtime['abi']]
         for key in ('home_power_flag', 'home_aux_flag', 'main_home_offset'):
             entries[key] = runtime[key]
         for name, words in runtime['signatures'].items():
@@ -187,13 +188,21 @@ def profile_for_hmi(hmi_sha):
                     not re.fullmatch(r'[0-9a-f]{64}', value) for value in libraries.values()):
                 raise ValueError('exact companion-library hashes required')
             runtime = profile.get('runtime')
-            required = MINIMAL_HMI_ADDR_NAMES if runtime is not None else HMI_ADDR_NAMES
+            if 'format_version' in profile:
+                if type(profile['format_version']) is not int or profile['format_version'] != 2 or runtime is None:
+                    raise ValueError('format version 2 requires a guarded runtime profile')
+            required = (MINIMAL_HMI_ADDR_NAMES if isinstance(runtime, dict)
+                        and runtime.get('abi') == 'id5_1803' else HMI_ADDR_NAMES)
             if set(addresses) != set(required):
                 raise ValueError('complete HMI address set required')
             if runtime is not None:
                 if set(runtime) != {'abi', 'home_power_flag', 'home_aux_flag',
-                                    'main_home_offset', 'signatures'} or runtime['abi'] != 'id5_1803':
+                                    'main_home_offset', 'signatures'} or runtime['abi'] not in RUNTIME_ABIS:
                     raise ValueError('unsupported runtime profile ABI')
+                if runtime['abi'] == 'id5_full' and profile.get('format_version') != 2:
+                    raise ValueError('guarded full runtime requires format version 2')
+                if profile.get('format_version') == 2 and runtime['abi'] != 'id5_full':
+                    raise ValueError('format version 2 requires the full runtime ABI')
                 for key in ('home_power_flag', 'home_aux_flag', 'main_home_offset'):
                     value = runtime[key]
                     if not re.fullmatch(r'0x[0-9a-fA-F]{1,4}', value) or not int(value, 16):

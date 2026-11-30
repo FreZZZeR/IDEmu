@@ -32,6 +32,18 @@ O guest valida e aplica o conjunto atomicamente; nunca herda endereços 051 para
 os hooks desativados. As tabelas 007 de 29 endereços continuam compatíveis.
 Veja [a validação exata e os limites](../../../docs/PROFILE_006016.md).
 
+`007_001_016` usa o contrato completo `runtime.abi: "id5_full"` e
+`format_version: 2`. Mantém os 29 endereços não nulos e as features do shim
+completo, mas fornece os offsets reais do home (`0x583`/`0x582`, proc-unit
+`0x990`) e nove assinaturas de quatro instruções. Também são 69 registos:
+29 endereços, quatro campos de ABI/layout e 36 palavras de assinatura.
+ABI 2 não desliga touch, TPM, Lua ou debug; essas features conservam a proteção
+por hashes exatos do perfil completo anterior. Os nove sites comuns e dez
+exports são verificados antes de qualquer patch, como no contrato mínimo.
+Versão 2 exige esse contrato completo; perder `runtime`, omitir campos ou usar
+uma versão desconhecida impede a criação da imagem. Os formatos antigos de
+29 campos e o ABI 1 do `006` continuam compatíveis.
+
 ## Campos do perfil
 
 - `hmi_sha256` — chave de busca (sha256 de opt/hmi/ID5/bin/HmiMain3D).
@@ -44,8 +56,9 @@ Veja [a validação exata e os limites](../../../docs/PROFILE_006016.md).
 - `symbol_hooks` — hooks por símbolo (dlsym): funcionam em qualquer build, NÃO vão para o addr.tab.
 - `get_hmi_proc_unit` é mantido no formato de 29 campos por compatibilidade; `getHmiProcUnit` e
   `CHmiProcUnit::pushEvent` agora são resolvidos por `dlsym`, como no upstream.
-- `runtime` — contrato executável do ABI antigo: `abi`, `home_power_flag`, `home_aux_flag`, `main_home_offset` e `signatures` (nove nomes de função, quatro palavras ARM por nome). Todos os campos são obrigatórios. Nove assinaturas e dez exports das bibliotecas são verificados antes de instalar qualquer hook. O power-on exige o thread do proc unit da aplicação.
-- `libc_sha256` — fingerprint do IFS libc usado na compilação comum validada; obrigatório para o ABI antigo.
+- `runtime` — contrato executável: `abi` (`id5_1803` mínimo ou `id5_full` completo), `home_power_flag`, `home_aux_flag`, `main_home_offset` e `signatures` (nove nomes de função, quatro palavras ARM por nome). Todos os campos são obrigatórios. Nove assinaturas e dez exports das bibliotecas são verificados antes de instalar qualquer hook. O power-on exige o thread do proc unit da aplicação.
+- `format_version` — `2` para o contrato completo com layout e assinaturas. Versão desconhecida ou contrato completo sem esse marcador são recusados; os perfis antigos não precisam de marcador.
+- `libc_sha256` — fingerprint do IFS libc usado na compilação comum validada; obrigatório quando há `runtime`.
 - `struct_off`, `scope_table`, `blobb_offset_in_nbtcarhu`, `display`, `hu_variant` — doc/outros.
 
 ## Perfis
@@ -54,7 +67,7 @@ Veja [a validação exata e os limites](../../../docs/PROFILE_006016.md).
 |---|---|
 | `nbtevo-006_016_002.json` | Perfil completo do ABI antigo para o shim comum; [cold boot, aplicações e limites](../../../docs/PROFILE_006016.md) |
 | `nbtevo-007_051_002.json` | ✅ completo — build validado pelos autores; é também o default compilado no shim |
-| `nbtevo-007_001_016.json` | ✅ **boot ao vivo comprovado (12.11)** — 29 endereços derivados do 051 (diff de builds irmãos); HMI renderiza, 0 crashes; o shim antigo com os endereços 051 dava segfault (exit 139) neste mesmo binário |
+| `nbtevo-007_001_016.json` | ABI completo 2: 29 endereços, layout próprio e nove assinaturas; cold boot e navegação/controller validados em 30.11; [escopo e limites](../../../docs/NBT_PROFILES.md) |
 | `nbtevo-007_030_001.json` | ✅ **boot ao vivo comprovado (12.11)** — 29/29 derivados; env `335d-030` sobe: overrides `0x1d`, ready→running, `HMI_EXIT=0` |
 | `nbtevo-007_039_008.json` | ✅ **boot ao vivo comprovado (12.11)** — 29/29 derivados; env `335d-039` sobe: overrides `0x1d`, ready→running, `HMI_EXIT=0` |
 

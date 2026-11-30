@@ -1,7 +1,7 @@
 {
   "profile": "nbtevo-007_001_016",
   "status": "derived",
-  "note": "Profile for 007_001_016. Addresses derived from 007_051_002 by sibling-build binary diff (masked byte-window + rank for functions; symbol table for PLT/bss/vtable; same_fn cross-check). HmiMain3D sha 6f2e2cb2e1f0.",
+  "note": "Exact HMI and companion-library registry profile. Full common-shim hooks retain their 29 addresses; guarded runtime metadata supplies the native home layout and nine instruction signatures before any HMI patch.",
   "swfl": {
     "os": "swfl_0000271a.bin.007_001_016",
     "hmi": "swfl_00002720.bin.007_001_016",
@@ -164,7 +164,7 @@
   },
   "comment_struct": "Field offsets inside HMI objects. Usually more stable than addresses (struct ABI changes less often), but check when porting. Lists the ones used in hook.c.",
   "struct_off": {
-    "home_flags_338": "0x338..0x33c  (home_app: power/available flags)",
+    "home_flags_338": "0x582,0x583 (native home input gates; runtime metadata controls actual offsets)",
     "disp_on_3c_3d": "0x3c,0x3d     (disp_svc: screen on)",
     "procunit_id_ce": "0xce          (CHmiProcUnit: id)",
     "tdc_list_1fc": "0x1fc         (tdc_client: pointer to the origins map)",
@@ -181,5 +181,69 @@
     "libhmicoding.so:_ZN17CHmiVariantServer15isVACodingValidEv",
     "libhmicoding.so:_ZN17CHmiVariantServer12isVariantSetEj"
   ],
-  "scope_table": "idemu/data/most_trace_scopes.json (for 007_051_002) + persistTracemost.bin from the OS SWFL"
+  "scope_table": "idemu/data/most_trace_scopes.json (for 007_051_002) + persistTracemost.bin from the OS SWFL",
+  "libc_sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+  "runtime": {
+    "abi": "id5_full",
+    "home_power_flag": "0x583",
+    "home_aux_flag": "0x582",
+    "main_home_offset": "0x990",
+    "signatures": {
+      "setup_screen_registered": [
+        "0xe92d4ff0",
+        "0xe28db020",
+        "0xe24dd054",
+        "0xe1a04001"
+      ],
+      "pmd_fullon": [
+        "0xe92d4800",
+        "0xe28db004",
+        "0xe590003c",
+        "0xe8bd8800"
+      ],
+      "pm_fullon": [
+        "0xe92d4830",
+        "0xe3a01003",
+        "0xe28db00c",
+        "0xe1a04000"
+      ],
+      "set_power_mode": [
+        "0xe92d4830",
+        "0xe1a05000",
+        "0xe28db00c",
+        "0xe24dd008"
+      ],
+      "make_ctrl_event_B": [
+        "0xe59f3058",
+        "0xe3a00040",
+        "0xe92d4830",
+        "0xe28db00c"
+      ],
+      "ccs_push_button": [
+        "0xe92d4df0",
+        "0xe1a0a003",
+        "0xe59f30bc",
+        "0xe28db01c"
+      ],
+      "map_surface_map": [
+        "0xe92d4ff0",
+        "0xe59f45f8",
+        "0xe28db020",
+        "0xe59f35f4"
+      ],
+      "map_surface_unmap": [
+        "0xe92d49f0",
+        "0xe59f426c",
+        "0xe28db018",
+        "0xe59f3268"
+      ],
+      "map_notify_update": [
+        "0xe92d4830",
+        "0xe1a04000",
+        "0xe5900040",
+        "0xe28db00c"
+      ]
+    }
+  },
+  "format_version": 2
 }

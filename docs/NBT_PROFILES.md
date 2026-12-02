@@ -12,6 +12,9 @@ The same `idemu/shim/lib` guest libraries serve all five versions.
 The [2026-11-30 compatibility matrix](verification/COMPATIBILITY_MATRIX_2026-11-30.md)
 records cold boots, six N57 apps, CarPlay patch scope and NBT-AAD settings/lifecycle
 checks for all five versions with the integrated input and GL bridge fixes.
+The [execution and fixture guide](verification/NBT_EMULATION_SETUP.md) explains
+which layers are emulated, the extra service files, synthetic inputs and
+reproduction steps; those application fixtures are separate from a normal build.
 
 The upstream `1803` / `006_017_006` profile remains separate, using
 `idemu/shim/lib-1803`, its original feature gates, signatures and offsets.

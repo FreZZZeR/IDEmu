@@ -1,0 +1,748 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "purpose": "Portable source-only inventory of additional stock guest files used by the Nov30 five-firmware app fixture; not an automatically provided IDEmu builder feature. No firmware or binaries are included.",
+  "hash_semantics": {
+    "file_sha256": "full file contents, verified offline against cached records and final staging receipts",
+    "builder_SWFL_manifest_sha256": "first 67108864 bytes only; not a full source-archive digest",
+    "source_distribution_archive_version": "not established by this BOM"
+  },
+  "firmwares": {
+    "006_016_002": {
+      "source_SWFL": {
+        "os": "swfl_0000271a.bin.006_016_002",
+        "brand": "swfl_00002719.bin.006_016_002",
+        "hmi": "swfl_00002720.bin.006_016_002"
+      },
+      "BOM_reference": "common_added_stock_files",
+      "added_stock_files": 42,
+      "MMR_service_files": 40,
+      "client_regular_records": 2,
+      "MMR_service_bytes": 1953626,
+      "coding": {
+        "brand": "bmw",
+        "chassis": "F30",
+        "display": "8_8_1280x480",
+        "language": "en_GB",
+        "A4A": 1,
+        "identity": "synthetic; deliberately omitted from public BOM"
+      },
+      "dependency_provider_classification_counts": {
+        "included_in_40_MMR_service_files": 10,
+        "already_in_SDA": 9,
+        "already_in_boot_IFS": 1,
+        "stock_in_SDA_but_runtime_replaced_by_common_shim": 1
+      }
+    },
+    "007_001_016": {
+      "source_SWFL": {
+        "os": "swfl_0000271a.bin.007_001_016",
+        "brand": "swfl_00002719.bin.007_001_016",
+        "hmi": "swfl_00002720.bin.007_001_016"
+      },
+      "BOM_reference": "common_added_stock_files",
+      "added_stock_files": 42,
+      "MMR_service_files": 40,
+      "client_regular_records": 2,
+      "MMR_service_bytes": 1953626,
+      "coding": {
+        "brand": "bmw",
+        "chassis": "F30",
+        "display": "10_25_1440x540",
+        "language": "en_GB",
+        "A4A": 1,
+        "identity": "synthetic; deliberately omitted from public BOM"
+      },
+      "dependency_provider_classification_counts": {
+        "included_in_40_MMR_service_files": 10,
+        "already_in_SDA": 9,
+        "already_in_boot_IFS": 1,
+        "stock_in_SDA_but_runtime_replaced_by_common_shim": 1
+      }
+    },
+    "007_030_001": {
+      "source_SWFL": {
+        "os": "swfl_0000271a.bin.007_030_001",
+        "brand": "swfl_00002719.bin.007_030_001",
+        "hmi": "swfl_00002720.bin.007_030_001"
+      },
+      "BOM_reference": "common_added_stock_files",
+      "added_stock_files": 42,
+      "MMR_service_files": 40,
+      "client_regular_records": 2,
+      "MMR_service_bytes": 1953626,
+      "coding": {
+        "brand": "bmw",
+        "chassis": "F30",
+        "display": "10_25_1440x540",
+        "language": "en_GB",
+        "A4A": 1,
+        "identity": "synthetic; deliberately omitted from public BOM"
+      },
+      "dependency_provider_classification_counts": {
+        "included_in_40_MMR_service_files": 10,
+        "already_in_SDA": 9,
+        "already_in_boot_IFS": 1,
+        "stock_in_SDA_but_runtime_replaced_by_common_shim": 1
+      }
+    },
+    "007_039_008": {
+      "source_SWFL": {
+        "os": "swfl_0000271a.bin.007_039_008",
+        "brand": "swfl_00002719.bin.007_039_008",
+        "hmi": "swfl_00002720.bin.007_039_008"
+      },
+      "BOM_reference": "common_added_stock_files",
+      "added_stock_files": 42,
+      "MMR_service_files": 40,
+      "client_regular_records": 2,
+      "MMR_service_bytes": 1953626,
+      "coding": {
+        "brand": "bmw",
+        "chassis": "F30",
+        "display": "10_25_1440x540",
+        "language": "en_GB",
+        "A4A": 1,
+        "identity": "synthetic; deliberately omitted from public BOM"
+      },
+      "dependency_provider_classification_counts": {
+        "included_in_40_MMR_service_files": 10,
+        "already_in_SDA": 9,
+        "already_in_boot_IFS": 1,
+        "stock_in_SDA_but_runtime_replaced_by_common_shim": 1
+      }
+    },
+    "007_051_002": {
+      "source_SWFL": {
+        "os": "swfl_0000271a.bin.007_051_002",
+        "brand": "swfl_00002719.bin.007_051_002",
+        "hmi": "swfl_00002720.bin.007_051_002"
+      },
+      "BOM_reference": "common_added_stock_files",
+      "added_stock_files": 42,
+      "MMR_service_files": 40,
+      "client_regular_records": 2,
+      "MMR_service_bytes": 1953626,
+      "coding": {
+        "brand": "bmw",
+        "chassis": "F30",
+        "display": "10_25_1440x540",
+        "language": "en_GB",
+        "A4A": 1,
+        "identity": "synthetic; deliberately omitted from public BOM"
+      },
+      "dependency_provider_classification_counts": {
+        "included_in_40_MMR_service_files": 10,
+        "already_in_SDA": 9,
+        "already_in_boot_IFS": 1,
+        "stock_in_SDA_but_runtime_replaced_by_common_shim": 1
+      }
+    }
+  },
+  "common_added_stock_files": [
+    {
+      "source_guest_path": "/opt/conn/bin/carplay/mm-renderer",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/bin/carplay/mm-renderer",
+      "shim_path": "/mmr/bin/carplay/mm-renderer",
+      "runtime_RAM_path": "/var/idemu-conn/bin/carplay/mm-renderer",
+      "class": "stock_MMR_service_file",
+      "bytes": 29304,
+      "sha256": "272ff37e5ee90085dc6ebe2b31788aeb0f1d3cea9b63009cae8d6410c0518f1c"
+    },
+    {
+      "source_guest_path": "/opt/conn/etc/carplay/mm-playlist.conf",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/etc/carplay/mm-playlist.conf",
+      "shim_path": "/mmr/etc/carplay/mm-playlist.conf",
+      "runtime_RAM_path": "/var/idemu-conn/etc/carplay/mm-playlist.conf",
+      "class": "stock_MMR_service_file",
+      "bytes": 785,
+      "sha256": "515a379ad894e193e984a6f77e3d4d2672568138e67220a42012560a2f697dcd"
+    },
+    {
+      "source_guest_path": "/opt/conn/etc/carplay/mm-renderer.conf",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/etc/carplay/mm-renderer.conf",
+      "shim_path": "/mmr/etc/carplay/mm-renderer.conf",
+      "runtime_RAM_path": "/var/idemu-conn/etc/carplay/mm-renderer.conf",
+      "class": "stock_MMR_service_file",
+      "bytes": 993,
+      "sha256": "b8c17d20225d5f6b78275c74cdb0441eaeef791d887dc28662de5269ddb09234"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libaoi.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libaoi.so.1",
+      "shim_path": "/mmr/lib/carplay/libaoi.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libaoi.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 30140,
+      "sha256": "18a54f5bfe3640a8018bc652dd06fcc9da1a6141b4226a7c93160c5f2eddd792"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmcharconv.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmcharconv.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmcharconv.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmcharconv.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 10020,
+      "sha256": "d37211a0631291c081028d5f0bfa3e6a0d9fa7d39472566c49229762f24439b7"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmedia.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmedia.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmedia.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmedia.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 51704,
+      "sha256": "81a3b6b2f02921ac924aff1bdb74cb7792d5f0d68d30eedfc2ef38cb82cdd5bc"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmfilter.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmfilter.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmfilter.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmfilter.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 42672,
+      "sha256": "67c9891a8f45d1165d3de1cca9fc68ff2bd5f558ef7b535f9460b192130340c8"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmplaylist.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmplaylist.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmplaylist.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmplaylist.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 19172,
+      "sha256": "e628b5781cb8276ce3085c225ca69b4fc5011ddc3ce5bf5ea5d4f9931ea8661a"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmrndcore.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmrndcore.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmrndcore.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmrndcore.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 61728,
+      "sha256": "ef6047c89406f65f8f7552210cd5d88305e0d41df6271fdef84d791942779de1"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmro-mmf.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmro-mmf.so.1",
+      "shim_path": "/mmr/lib/carplay/libmmro-mmf.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmro-mmf.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 25204,
+      "sha256": "feafd220614d2cc0761898dedbf42cc350424ecb9a27295993fc1a7beaf44102"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libqaacd.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libqaacd.so.1",
+      "shim_path": "/mmr/lib/carplay/libqaacd.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libqaacd.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 180316,
+      "sha256": "72ae7d36cfea4c49571e12c15459bdd1e278cf13671be1025749f5cf619aab6b"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libresarb.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libresarb.so.1",
+      "shim_path": "/mmr/lib/carplay/libresarb.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libresarb.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 5576,
+      "sha256": "fd09231c8c384783dec57f218fe0f4fdb62ff1eae48cd56eccc720d121879f81"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libstrm.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libstrm.so.1",
+      "shim_path": "/mmr/lib/carplay/libstrm.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libstrm.so.1",
+      "class": "stock_MMR_service_file",
+      "bytes": 9028,
+      "sha256": "44a0a18035af8805d2a4614b323fa7d1c0ff893e7df76d1a4b0efeac3f0fac89"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-asx.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-asx.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-asx.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-asx.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 9520,
+      "sha256": "751ba56fa220c83c4cfa653bb9c65e9bcd4a3ec4cbba213090c95438c44c60d8"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-b4s.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-b4s.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-b4s.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-b4s.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 10540,
+      "sha256": "10e521b4adad28ba05d6c5f1e8ef429bbe1d727c6dde9ec6b0f863d46114393b"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-filelist.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-filelist.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-filelist.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-filelist.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 5880,
+      "sha256": "cd508017eb2697bd7dfadca255f28d62e8485148916100a570988b2bccfc4c00"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-itunes.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-itunes.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-itunes.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-itunes.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 8888,
+      "sha256": "5e9a1ae0cbfde16f88f32979849ef34006f7848ed712d421e755706614e92fc9"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-m3u.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-m3u.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-m3u.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-m3u.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 8908,
+      "sha256": "9334b8202e84d3025595dcd4bbba34c998831b8e50ba9d0bebfdbf85cbb960f0"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-mediafsdir.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-mediafsdir.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-mediafsdir.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-mediafsdir.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 6176,
+      "sha256": "7933c800d4b141bba2c667e032d4b1fe74fa86f13171491309be868b7308d6d0"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-pls.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-pls.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-pls.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-pls.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 9332,
+      "sha256": "46d0cd97a26a70c6f3277bebc9ad0bf93a6814ea571cac818d5d93d68d57e8cb"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-qdb.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-qdb.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-qdb.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-qdb.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 6420,
+      "sha256": "f81588a4580985ba5fd3ee4ebd51a50778a151fb6dd4c2ac20c1983abf6a0de1"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-rmp.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-rmp.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-rmp.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-rmp.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 10472,
+      "sha256": "bad3d62557f8f380c5ac1d9db16112e611e2e82d5ff402c76d0fbfdea2e94900"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-wpl.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-wpl.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-wpl.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-wpl.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 10380,
+      "sha256": "cf3af5460de7b314a8b76db844fa7c46496d16c0c4198f0f5fbbf8f6a45b42fc"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm-plp-xspf.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm-plp-xspf.so",
+      "shim_path": "/mmr/lib/carplay/mm-plp-xspf.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm-plp-xspf.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 10928,
+      "sha256": "51b17449066d568d5f2c35c43e04782e9c6283458a31354ff0da87789717fc84"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/audio_streamer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/audio_streamer.so",
+      "shim_path": "/mmr/lib/carplay/mm/audio_streamer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/audio_streamer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 31328,
+      "sha256": "4e190061790b809af8700a2b284f123ad285b13a0142239b87a87dd2f8bb07e0"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/audio_writer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/audio_writer.so",
+      "shim_path": "/mmr/lib/carplay/mm/audio_writer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/audio_writer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 56712,
+      "sha256": "6702cb34c3ea5ba84339f65f10b8b249a9f738422e1e9c7814dc717d3d37ef2b"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/fildes_streamer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/fildes_streamer.so",
+      "shim_path": "/mmr/lib/carplay/mm/fildes_streamer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/fildes_streamer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 24516,
+      "sha256": "315f3d19a0906bb18cf70617afb9d79f347afd037b2dd272b2c6f1676c9cd48d"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/ivahd_video_decoder-omap5430-dce3.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/ivahd_video_decoder-omap5430-dce3.so",
+      "shim_path": "/mmr/lib/carplay/mm/ivahd_video_decoder-omap5430-dce3.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/ivahd_video_decoder-omap5430-dce3.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 58192,
+      "sha256": "4cc7c9bf60cfc251c98e6819ea41b39f93f36782d328c891cddc4c3c1c9fc900"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/mdev_streamer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/mdev_streamer.so",
+      "shim_path": "/mmr/lib/carplay/mm/mdev_streamer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/mdev_streamer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 47996,
+      "sha256": "b7759ad5a7277d6e85dbe0cb1a088b519c1e65045ffe8c7b65aa965de8eae156"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/oc_fdkaac_decoder.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/oc_fdkaac_decoder.so",
+      "shim_path": "/mmr/lib/carplay/mm/oc_fdkaac_decoder.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/oc_fdkaac_decoder.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 368992,
+      "sha256": "41545931431c025b4e9f960513e674f7bd61296dac4e5564f24f133fe8d82ea6"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/oc_fdkaac_encoder.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/oc_fdkaac_encoder.so",
+      "shim_path": "/mmr/lib/carplay/mm/oc_fdkaac_encoder.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/oc_fdkaac_encoder.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 415968,
+      "sha256": "9c490b96b6b25ded4de32336e9d490d393e9ac0154c7cede79b9ef48fd8ec3df"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/qnx_raac_decoder.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/qnx_raac_decoder.so",
+      "shim_path": "/mmr/lib/carplay/mm/qnx_raac_decoder.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/qnx_raac_decoder.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 13412,
+      "sha256": "dd5b9135407361c5bada270672c38ef328ffa96013f2c22509cf3c865623e276"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/queue_filter.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/queue_filter.so",
+      "shim_path": "/mmr/lib/carplay/mm/queue_filter.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/queue_filter.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 15192,
+      "sha256": "57b46c98e1f034c68c0e0233feadacea069c24b8783ed336eb9f1dec94e7f9b6"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/rawfile_writer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/rawfile_writer.so",
+      "shim_path": "/mmr/lib/carplay/mm/rawfile_writer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/rawfile_writer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 24652,
+      "sha256": "0ab7c1663112a5b4624c518cf60a695b0084a58f3da21159ca82ac83062b8408"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/rtpts_streamer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/rtpts_streamer.so",
+      "shim_path": "/mmr/lib/carplay/mm/rtpts_streamer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/rtpts_streamer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 144864,
+      "sha256": "546652a3c2e4e2165be5580031ff223ab8fdebd902b12b7866baa0182e18670b"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/screen_writer.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/screen_writer.so",
+      "shim_path": "/mmr/lib/carplay/mm/screen_writer.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/screen_writer.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 85360,
+      "sha256": "b308bb5e75f5de0af71e4da07a4d55468556e7549a4c65f91f1901491ba0fc64"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mm/stream_reader.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mm/stream_reader.so",
+      "shim_path": "/mmr/lib/carplay/mm/stream_reader.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mm/stream_reader.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 14508,
+      "sha256": "3a0b52a34f1308894a923839471e0101000aefa2145ef12ebfc7bf59fbb969f5"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mmr-mmf-routing.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mmr-mmf-routing.so",
+      "shim_path": "/mmr/lib/carplay/mmr-mmf-routing.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mmr-mmf-routing.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 53796,
+      "sha256": "5401c6e05337d570110d52203853a44f10240be9ab7cadfb01f556edceb69ee6"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mmr-playlist-engine.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mmr-playlist-engine.so",
+      "shim_path": "/mmr/lib/carplay/mmr-playlist-engine.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mmr-playlist-engine.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 25860,
+      "sha256": "b17995fae1c75cf2becd977561518521130e87e69b8cf7205539c81b245eedef"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/mmr-track-engine.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/mmr-track-engine.so",
+      "shim_path": "/mmr/lib/carplay/mmr-track-engine.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/mmr-track-engine.so",
+      "class": "stock_MMR_service_file",
+      "bytes": 8192,
+      "sha256": "1e76af59ac63dcdd1d66147f0e43d19f977fccdfea64291e580a8769f449005a"
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmrndclient.so",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmrndclient.so",
+      "shim_path": "/deps/libmmrndclient.so",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmrndclient.so",
+      "class": "stock_regular_MMR_client_record",
+      "bytes": 17336,
+      "sha256": "a85cb6cd5144d1203874678307a043999c14f42aa921a584a85f8931c0af411e",
+      "not_a_symlink": true
+    },
+    {
+      "source_guest_path": "/opt/conn/lib/carplay/libmmrndclient.so.1",
+      "source_SWFL_target_path": "/fs/sda0/repository/istep/opt/conn/lib/carplay/libmmrndclient.so.1",
+      "shim_path": "/deps/libmmrndclient.so.1",
+      "runtime_RAM_path": "/var/idemu-conn/lib/carplay/libmmrndclient.so.1",
+      "class": "stock_regular_MMR_client_record",
+      "bytes": 17336,
+      "sha256": "a85cb6cd5144d1203874678307a043999c14f42aa921a584a85f8931c0af411e",
+      "not_a_symlink": true
+    }
+  ],
+  "common_audited_dependency_providers": [
+    {
+      "name": "libaoi.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libaoi.so.1",
+      "bytes": 30140,
+      "sha256": "18a54f5bfe3640a8018bc652dd06fcc9da1a6141b4226a7c93160c5f2eddd792",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libaoi.so.1"
+    },
+    {
+      "name": "libasound.so.2",
+      "selected_stock_source_path": "/lib/libasound.so.2",
+      "bytes": 144736,
+      "sha256": "f419aba8d667ecb0a7d543ce9918b8f7fd73453d5d4892f41fe9636a88416ff3",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libasound.so.2"
+    },
+    {
+      "name": "libc.so.3",
+      "selected_stock_source_path": "/boot/boot/lib/libc.so.3",
+      "bytes": 490310,
+      "sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_boot_IFS",
+      "runtime_provider": "/boot/lib/libc.so.3"
+    },
+    {
+      "name": "libcpp.so.4",
+      "selected_stock_source_path": "/lib/libcpp.so.4",
+      "bytes": 344888,
+      "sha256": "63bf521e46e6bcdff6aa0660f3a8775333b89eca7cccea6876ad5741adbc0e3e",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libcpp.so.4"
+    },
+    {
+      "name": "libdce.so.1",
+      "selected_stock_source_path": "/lib/libdce.so.1",
+      "bytes": 14112,
+      "sha256": "1330a4cd9175df77f696466b51875db9ac6ab22798bd4a7352ce7d6751282d6f",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libdce.so.1"
+    },
+    {
+      "name": "libm.so.2",
+      "selected_stock_source_path": "/lib/libm.so.2",
+      "bytes": 156672,
+      "sha256": "b501b6162eef4dd8dec46b9f0a9c69b785a0b0df50dd65abbb35f04ccf040fda",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libm.so.2"
+    },
+    {
+      "name": "libmemmgr.so.1",
+      "selected_stock_source_path": "/lib/libmemmgr.so.1",
+      "bytes": 25868,
+      "sha256": "da7668338cf88a7382aab72e172779e3d2c92cf467fe162c051e23c145e45968",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libmemmgr.so.1"
+    },
+    {
+      "name": "libmmcharconv.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmcharconv.so.1",
+      "bytes": 10020,
+      "sha256": "d37211a0631291c081028d5f0bfa3e6a0d9fa7d39472566c49229762f24439b7",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmcharconv.so.1"
+    },
+    {
+      "name": "libmmedia.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmedia.so.1",
+      "bytes": 51704,
+      "sha256": "81a3b6b2f02921ac924aff1bdb74cb7792d5f0d68d30eedfc2ef38cb82cdd5bc",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmedia.so.1"
+    },
+    {
+      "name": "libmmfilter.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmfilter.so.1",
+      "bytes": 42672,
+      "sha256": "67c9891a8f45d1165d3de1cca9fc68ff2bd5f558ef7b535f9460b192130340c8",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmfilter.so.1"
+    },
+    {
+      "name": "libmmplaylist.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmplaylist.so.1",
+      "bytes": 19172,
+      "sha256": "e628b5781cb8276ce3085c225ca69b4fc5011ddc3ce5bf5ea5d4f9931ea8661a",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmplaylist.so.1"
+    },
+    {
+      "name": "libmmrndcore.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmrndcore.so.1",
+      "bytes": 61728,
+      "sha256": "ef6047c89406f65f8f7552210cd5d88305e0d41df6271fdef84d791942779de1",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmrndcore.so.1"
+    },
+    {
+      "name": "libmmro-mmf.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libmmro-mmf.so.1",
+      "bytes": 25204,
+      "sha256": "feafd220614d2cc0761898dedbf42cc350424ecb9a27295993fc1a7beaf44102",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libmmro-mmf.so.1"
+    },
+    {
+      "name": "libpps.so.1",
+      "selected_stock_source_path": "/lib/libpps.so.1",
+      "bytes": 28616,
+      "sha256": "4f0b4bfcdff546a6a178ae204541c52042dbda6b57221da6cc0eccaa8adbf68d",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libpps.so.1"
+    },
+    {
+      "name": "libqaacd.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libqaacd.so.1",
+      "bytes": 180316,
+      "sha256": "72ae7d36cfea4c49571e12c15459bdd1e278cf13671be1025749f5cf619aab6b",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libqaacd.so.1"
+    },
+    {
+      "name": "libqdb.so.1",
+      "selected_stock_source_path": "/lib/libqdb.so.1",
+      "bytes": 35264,
+      "sha256": "d08ad1460b97fdbfe33a1f77cb8b87427da00e0a710c32ef8695ff1a9e805aa6",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libqdb.so.1"
+    },
+    {
+      "name": "libresarb.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libresarb.so.1",
+      "bytes": 5576,
+      "sha256": "fd09231c8c384783dec57f218fe0f4fdb62ff1eae48cd56eccc720d121879f81",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libresarb.so.1"
+    },
+    {
+      "name": "libscreen.so.1",
+      "selected_stock_source_path": "/lib/libscreen.so.1",
+      "bytes": 96848,
+      "sha256": "74bdea9a85f97c4b4e6f121b90435a969ba91f0dc0f9450f92881a9021f6dcd6",
+      "additional_copies_beyond_42": 0,
+      "classification": "stock_in_SDA_but_runtime_replaced_by_common_shim",
+      "runtime_provider": "/fs/shim/lib/libscreen.so.1",
+      "qualification": "Stock ELF import audit does not prove native Screen semantics; typed native windows return ENOSYS89 in shim."
+    },
+    {
+      "name": "libsocket.so.3",
+      "selected_stock_source_path": "/lib/libsocket.so.3",
+      "bytes": 187592,
+      "sha256": "c81c1fc86b6497637004a9a3b690ab28398517e53288a6a0096eb56e6f20ec32",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libsocket.so.3"
+    },
+    {
+      "name": "libstrm.so.1",
+      "selected_stock_source_path": "/opt/conn/lib/carplay/libstrm.so.1",
+      "bytes": 9028,
+      "sha256": "44a0a18035af8805d2a4614b323fa7d1c0ff893e7df76d1a4b0efeac3f0fac89",
+      "additional_copies_beyond_42": 0,
+      "classification": "included_in_40_MMR_service_files",
+      "runtime_provider": "/opt/conn/lib/carplay/libstrm.so.1"
+    },
+    {
+      "name": "libxml2.so.1",
+      "selected_stock_source_path": "/lib/libxml2.so.1",
+      "bytes": 569888,
+      "sha256": "b6cbdbcc3a6c417ae23d5d67fdc13b59a701b2ec9ce5438c81fd6a98ac1221bf",
+      "additional_copies_beyond_42": 0,
+      "classification": "already_in_SDA",
+      "runtime_provider": "/lib/libxml2.so.1"
+    }
+  ],
+  "PPS": {
+    "source_guest_path": "/bin/pps",
+    "source_system_image_path": "/repository/istep/bin/pps",
+    "classification": "already_in_SDA; no extra copy",
+    "bytes": 84916,
+    "sha256": "819a5e4fe595c5613f2225d969e9691bc08fade21ea91b3ce93a1c23ffe6bbf3",
+    "same_complete_bytes_all_five": true
+  },
+  "configuration": {
+    "shim_bytes": 15728640,
+    "shim_sectors": 30720,
+    "shim_guest_address": "0x7f000000",
+    "QEMU_machine": "omap5-uevm",
+    "guest_RAM_MiB": 2048,
+    "vCPUs": 2,
+    "CPU": "cortex-a15,cntfrq=6144000,has_el3=off,has_el2=off",
+    "HMI_affinity": "on -R 1",
+    "HMI_heartbeat_argument": 40000,
+    "snapshots": false,
+    "guest_NIC": "none",
+    "external_SSH_CAN_GPS_connections": false,
+    "normal_combined_run_internal_V850_CAN_GPS_simulation": true,
+    "map_source": "off"
+  },
+  "mount_shadow": {
+    "stock_path": "/opt/conn",
+    "RAM_directory": "/var/idemu-conn",
+    "QNX_alias_command": "ln -sP /var/idemu-conn /opt/conn",
+    "note": "Both stock client names must exist at absolute /opt/conn/lib/carplay paths. The service closure uses CarPlay-first LD_LIBRARY_PATH. Do not overwrite common shim graphics DSOs or IFS libc."
+  },
+  "runtime_claim_scope": "Native PPS/MMR service availability, DSO loading, idle connectivity and app lifecycle/UI only; no native hardware decode/audio/projection validation.",
+  "assembly_document": "NBT_EMULATION_SETUP.md#extended-application-fixture"
+}

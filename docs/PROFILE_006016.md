@@ -3,6 +3,8 @@
 The [2026-11-30 compatibility matrix](verification/COMPATIBILITY_MATRIX_2026-11-30.md)
 contains the latest integrated five-firmware application and lifecycle checks.
 The earlier bring-up measurements below are retained as dated validation records.
+See the [execution and fixture guide](verification/NBT_EMULATION_SETUP.md) for the
+exact service inventory, RAM overlays and synthetic diagnostic inputs used there.
 
 The common/default shim selects `NBTevo_N18032I`,
 `ID5_1803-510-1749I Build 66` from
